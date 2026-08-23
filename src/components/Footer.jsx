@@ -88,7 +88,7 @@ function Footer() {
 
             <div className="footer-contact-item">
               <Phone size={16} />
-              <span>+91 99517 10724</span>
+              <span>+91 93929 54178</span>
             </div>
 
             <div className="footer-contact-item">

@@ -30,9 +30,8 @@
 
   display: flex;
   align-items: center;
-  justify-content: space-between;
 
-  gap: 40px;
+  gap: 0;
 }
 
 
@@ -243,26 +242,18 @@
 
 @media (max-width: 768px) {
 
-  .navbar-container {
-    width: min(100% - 32px, var(--container-width));
-
-    min-height: 72px;
+    .navbar-brand-text {
+    margin-left: 15px;
   }
 
-  .navbar-logo {
-    height: 58px;
+  .navbar-brand-title {
+    font-size: 0.82rem;
+    letter-spacing: 1px;
   }
 
-  .navbar-logo img {
-    width: 125px;
-  }
-
-  .navbar-nav {
-    display: none;
-  }
-
-  .navbar-menu-button {
-    display: flex;
+  .navbar-brand-tagline {
+    font-size: 0.55rem;
+    letter-spacing: 1.2px;
   }
 
 
@@ -374,3 +365,42 @@
 
 }
 
+/* =================================
+   BRAND TEXT
+================================= */
+
+.navbar-brand-text {
+  margin-left: 28px;
+  margin-right: auto;
+
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+
+  line-height: 1.1;
+}
+
+.navbar-brand-title {
+  color: var(--color-white);
+
+  font-size: 1.05rem;
+  font-weight: 800;
+
+  letter-spacing: 1.5px;
+
+  text-transform: uppercase;
+}
+
+.navbar-brand-tagline {
+  margin-top: 7px;
+
+  color: var(--color-gold);
+
+  font-size: 0.68rem;
+  font-weight: 700;
+
+  letter-spacing: 2px;
+
+  text-transform: uppercase;
+}

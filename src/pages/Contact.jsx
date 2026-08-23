@@ -115,7 +115,7 @@ function Contact() {
                     <div>
                       <small>Phone</small>
                       <strong>
-                        +91 99517 10724
+                        +91 93929 54178
                       </strong>
                     </div>
 

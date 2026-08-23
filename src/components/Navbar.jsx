@@ -38,7 +38,15 @@ function Navbar() {
           />
         </a>
 
+        <div className="navbar-brand-text">
+        <div className="navbar-brand-title">
+          GEELAK EXPORTS
+        </div>
 
+        <div className="navbar-brand-tagline">
+          QUALITY. TRUST. GLOBAL REACH.
+        </div>
+      </div>
         {/* Desktop Navigation */}
 
         <nav className="navbar-nav">
