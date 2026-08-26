@@ -25,16 +25,13 @@ function AboutPreview() {
             </h2>
 
             <p className="about-preview-text">
-              We connect <strong>trusted Indian sourcing</strong> with
-              global demand through <strong>quality, integrity</strong>, and
-              <strong> relentless execution.</strong>
+              We connect trusted Indian sourcing with global demand through
+              quality, integrity, and relentless execution.
             </p>
 
             <p className="about-preview-text">
-              We don't simply export products. We build{" "}
-              <strong>global connections</strong>, create{" "}
-              <strong>opportunities</strong>, and deliver{" "}
-              <strong>trust.</strong>
+              We don't simply export products. We build global connections,
+              create opportunities, and deliver trust.
             </p>
 
             <div className="about-points">
