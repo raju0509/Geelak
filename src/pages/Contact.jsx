@@ -11,17 +11,67 @@ import InquiryCTA from "../sections/InquiryCTA";
 
 function Contact() {
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (event) => {
+  // =================================
+  // GOOGLE SHEETS WEB APP URL
+  // =================================
+
+  const GOOGLE_SCRIPT_URL =
+    "YOUR_GOOGLE_APPS_SCRIPT_URL";
+
+
+  // =================================
+  // FORM SUBMISSION
+  // =================================
+
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
-    setSubmitted(true);
+    const form = event.currentTarget;
 
-    // Reset the success message after 5 seconds
-    setTimeout(() => {
-      setSubmitted(false);
-    }, 5000);
+    const formData = new FormData(form);
+
+    const data = {
+      name: formData.get("name"),
+      email: formData.get("email"),
+      phone: formData.get("phone"),
+      product: formData.get("product"),
+      message: formData.get("message"),
+    };
+
+    setSubmitting(true);
+
+    try {
+      await fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8",
+        },
+        body: JSON.stringify(data),
+      });
+
+      setSubmitted(true);
+
+      form.reset();
+
+      setTimeout(() => {
+        setSubmitted(false);
+      }, 5000);
+
+    } catch (error) {
+      console.error("Form submission error:", error);
+
+      alert(
+        "Unable to send your inquiry. Please try again."
+      );
+
+    } finally {
+      setSubmitting(false);
+    }
   };
+
 
   return (
     <>
@@ -34,6 +84,7 @@ function Contact() {
         ================================= */}
 
         <section className="contact-hero section">
+
           <div className="container">
 
             <span className="section-eyebrow">
@@ -52,6 +103,7 @@ function Contact() {
             </p>
 
           </div>
+
         </section>
 
 
@@ -60,9 +112,11 @@ function Contact() {
         ================================= */}
 
         <section className="contact-section section">
+
           <div className="container">
 
             <div className="contact-grid">
+
 
               {/* =================================
                   CONTACT INFORMATION
@@ -88,6 +142,7 @@ function Contact() {
 
                 <div className="contact-details">
 
+
                   {/* Location */}
 
                   <div className="contact-detail">
@@ -98,7 +153,10 @@ function Contact() {
 
                     <div>
                       <small>Location</small>
-                      <strong>Hyderabad, Telaangana, India.</strong>
+
+                      <strong>
+                        Hyderabad, Telangana, India.
+                      </strong>
                     </div>
 
                   </div>
@@ -114,6 +172,7 @@ function Contact() {
 
                     <div>
                       <small>Phone</small>
+
                       <strong>
                         +91 93929 54178
                       </strong>
@@ -132,6 +191,7 @@ function Contact() {
 
                     <div>
                       <small>Email</small>
+
                       <strong>
                         info@geelak.com
                       </strong>
@@ -154,6 +214,7 @@ function Contact() {
                   className="inquiry-form"
                   onSubmit={handleSubmit}
                 >
+
 
                   {/* Name + Email */}
 
@@ -234,7 +295,7 @@ function Contact() {
                         </option>
 
                         <option value="coffee">
-                          Coffee Powder
+                          Coffee
                         </option>
 
                         <option value="agriculture">
@@ -276,8 +337,13 @@ function Contact() {
                   <button
                     type="submit"
                     className="inquiry-submit"
+                    disabled={submitting}
                   >
-                    Send Inquiry
+
+                    {submitting
+                      ? "Sending..."
+                      : "Send Inquiry"}
+
                   </button>
 
 
@@ -285,9 +351,12 @@ function Contact() {
 
                   {submitted && (
                     <div className="form-success">
+
                       Thank you for your inquiry.
                       <br />
+
                       Our team will get back to you soon.
+
                     </div>
                   )}
 
@@ -298,12 +367,10 @@ function Contact() {
             </div>
 
           </div>
+
         </section>
 
 
-        {/* =================================
-            LOCATION / GOOGLE MAP
-        ================================= */}
         {/* =================================
             INQUIRY CTA
         ================================= */}
