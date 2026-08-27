@@ -8,7 +8,7 @@ function AboutPreview() {
   ];
 
   return (
-    <section className="about-preview section">
+    <section className="about-preview section" id="about-preview">
       <div className="container">
         <div className="about-preview-grid">
 

@@ -2,7 +2,7 @@ import { ArrowRight, Globe2 } from "lucide-react";
 
 function Hero() {
   return (
-    <section className="hero">
+    <section className="hero" id="home">
       <div className="hero-background" />
 
       <div className="hero-overlay" />

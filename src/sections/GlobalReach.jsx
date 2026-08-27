@@ -2,7 +2,7 @@ import { ArrowRight, Globe2 } from "lucide-react";
 
 function GlobalReach() {
   return (
-    <section className="global-reach section">
+    <section className="global-reach section" id="global-reach">
       <div className="container">
         <div className="global-reach-grid">
 
@@ -17,7 +17,7 @@ function GlobalReach() {
             </h2>
 
             <p className="global-reach-description">
-              GEELAK is focused on connecting quality Indian products
+              We are focused on connecting quality Indian products
               with customers and business opportunities across
               international markets.
             </p>

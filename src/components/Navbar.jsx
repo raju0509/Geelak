@@ -1,20 +1,66 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Menu, X, ArrowRight } from "lucide-react";
 
 import "../../src/styles/navbar.css";
 
 function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("/");
 
   const currentPath = window.location.pathname;
 
   const isActive = (path) => {
+    if (currentPath === "/") {
+      return activeSection === path;
+    }
+
     if (path === "/") {
       return currentPath === "/";
     }
 
     return currentPath.startsWith(path);
   };
+
+
+  useEffect(() => {
+    if (currentPath !== "/") {
+      return;
+    }
+
+    const sections = [
+      { id: "home", path: "/" },
+      { id: "about-preview", path: "/about" },
+      { id: "products-preview", path: "/products" },
+      { id: "global-reach", path: "/contact" },
+      { id: "why-choose", path: "/contact" },
+      { id: "inquiry", path: "/contact" },
+
+    ];
+
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY + 150;
+
+      let current = "/";
+
+      sections.forEach((section) => {
+        const element = document.getElementById(section.id);
+
+        if (element && scrollPosition >= element.offsetTop) {
+          current = section.path;
+        }
+      });
+
+      setActiveSection(current);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+
+    handleScroll();
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, [currentPath]);
 
   const closeMenu = () => {
     setIsMenuOpen(false);

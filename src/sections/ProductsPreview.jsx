@@ -4,9 +4,9 @@ const products = [
   {
     number: "01",
     name: "Coffee",
-    category: "Coffee",
+    category: "Premium Indian Coffee",
     description:
-      "Quality coffee products sourced from India for customers and international markets.",
+      "We source and export quality Arabica and Robusta from trusted Indian origins, delivering consistent quality and reliable supply to global markets.",
     image: "/images/products/coffee.jpg",
   },
   {
@@ -19,17 +19,17 @@ const products = [
   },
   {
     number: "03",
-    name: "Leather",
-    category: "Leather",
+    name: " Vegan Leather",
+    category: "Sustainable Leather",
     description:
-      "Quality leather products sourced for customers seeking reliable products from India.",
+      "Premium vegan leather from India, crafted for modern brands that value quality, performance, and sustainability.",
     image: "/images/products/leather.jpg",
   },
 ];
 
 function ProductsPreview() {
   return (
-    <section className="products-preview section">
+    <section className="products-preview section" id="products-preview">
       <div className="container">
 
         {/* Section Header */}

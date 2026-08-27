@@ -41,7 +41,7 @@ const reasons = [
 
 function WhyChooseUs() {
   return (
-    <section className="why-choose section">
+    <section className="why-choose section"id="why-choose">
       <div className="container">
         <div className="why-choose-grid">
 
@@ -57,7 +57,7 @@ function WhyChooseUs() {
            </h2>
 
             <p>
-              GEELAK focuses on creating reliable connections between
+              We focus on creating reliable connections between
               quality Indian products and customers in international
               markets.
             </p>

@@ -7,10 +7,10 @@ function Products() {
   const products = [
     {
       number: "01",
-      category: "Coffee",
+      category: "Premium Indian Coffee",
       title: "Coffee",
       description:
-        "Quality coffee products prepared for customers and markets across borders.",
+        "We source and export quality Arabica and Robusta from trusted Indian origins, delivering consistent quality and reliable supply to global markets.",
       image: "/images/products/coffee.jpg",
     },
 
@@ -25,10 +25,10 @@ function Products() {
 
     {
       number: "03",
-      category: "Leather",
-      title: "Leather",
+      category: "Sustainable Leather",
+      title: "Vegan Leather",
       description:
-        "Quality leather products prepared with a focus on international markets.",
+        "Premium vegan leather from India, crafted for modern brands that value quality, performance, and sustainability.",
       image: "/images/products/leather.jpg",
     },
   ];

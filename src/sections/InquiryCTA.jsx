@@ -2,7 +2,7 @@ import { ArrowRight, MessageCircle } from "lucide-react";
 
 function InquiryCTA() {
   return (
-    <section className="inquiry-cta">
+    <section className="inquiry-cta" id="inquiry">
       <div className="inquiry-cta-pattern" />
 
       <div className="container">
