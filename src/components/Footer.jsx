@@ -83,7 +83,7 @@ function Footer() {
 
             <div className="footer-contact-item">
               <Mail size={16} />
-              <span>info@geelak.com</span>
+              <span>info@geelakexports.com</span>
             </div>
 
             <div className="footer-contact-item">

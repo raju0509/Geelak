@@ -18,7 +18,7 @@ function Contact() {
   // =================================
 
   const GOOGLE_SCRIPT_URL =
-    "YOUR_GOOGLE_APPS_SCRIPT_URL";
+    "https://script.google.com/macros/s/AKfycbwQhiadCtNKowQ4xuVZtVm4wRkx9sOYv4TvViprLAs0Ce_MTYTnocq6ynAgfadqX4repw/exec";
 
 
   // =================================
@@ -26,52 +26,43 @@ function Contact() {
   // =================================
 
   const handleSubmit = async (event) => {
-    event.preventDefault();
+  event.preventDefault();
 
-    const form = event.currentTarget;
+  const form = event.currentTarget;
+  const formData = new FormData(form);
 
-    const formData = new FormData(form);
-
-    const data = {
-      name: formData.get("name"),
-      email: formData.get("email"),
-      phone: formData.get("phone"),
-      product: formData.get("product"),
-      message: formData.get("message"),
-    };
-
-    setSubmitting(true);
-
-    try {
-      await fetch(GOOGLE_SCRIPT_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: {
-          "Content-Type": "text/plain;charset=utf-8",
-        },
-        body: JSON.stringify(data),
-      });
-
-      setSubmitted(true);
-
-      form.reset();
-
-      setTimeout(() => {
-        setSubmitted(false);
-      }, 5000);
-
-    } catch (error) {
-      console.error("Form submission error:", error);
-
-      alert(
-        "Unable to send your inquiry. Please try again."
-      );
-
-    } finally {
-      setSubmitting(false);
-    }
+  const data = {
+    name: formData.get("name"),
+    email: formData.get("email"),
+    phone: formData.get("phone"),
+    product: formData.get("product"),
+    message: formData.get("message"),
   };
 
+  setSubmitting(true);
+
+  try {
+    await fetch(GOOGLE_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      body: JSON.stringify(data),
+    });
+
+    setSubmitted(true);
+    form.reset();
+
+    setTimeout(() => {
+      setSubmitted(false);
+    }, 5000);
+
+  } catch (error) {
+    console.error("Form submission error:", error);
+
+    alert("Unable to send your inquiry. Please try again.");
+  } finally {
+    setSubmitting(false);
+  }
+};
 
   return (
     <>
@@ -193,7 +184,7 @@ function Contact() {
                       <small>Email</small>
 
                       <strong>
-                        info@geelak.com
+                        info@geelakexports.com
                       </strong>
                     </div>
 
