@@ -297,29 +297,35 @@
 
 
 /* =================================
-   ABOUT VALUES
+   ABOUT VALUES / WHY CHOOSE US
 ================================= */
 
-.about-values {
+.about-values.section {
   background: var(--color-white);
-  padding-top: 55px;
-  padding-bottom: 70px;
+  padding: 100px 0;
 }
 
 .about-values-header {
-  max-width: 700px;
-
-  margin-bottom: 55px;
+  max-width: 720px;
+  margin-bottom: 60px;
 }
 
 .about-values-header .section-heading {
   margin-top: 12px;
-  
-}  
+  margin-bottom: 0;
 
+  color: var(--color-navy);
+  font-family: var(--font-heading);
+  font-size: clamp(2.6rem, 4vw, 4rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
 
-
-
+.about-values-header .section-heading span {
+  display: block;
+  color: var(--color-copper);
+}
 
 /* =================================
    VALUES LIST
@@ -327,82 +333,133 @@
 
 .about-values-list {
   display: grid;
-
   grid-template-columns: repeat(2, 1fr);
 
-  border-top: 1px solid rgba(15, 45, 82, 0.12);
-
-  border-left: 1px solid rgba(15, 45, 82, 0.12);
+  border-top: 1px solid rgba(15, 45, 82, 0.14);
+  border-left: 1px solid rgba(15, 45, 82, 0.14);
 }
 
-.about-value {
+.about-values-list .about-value {
+  position: relative;
+
   display: grid;
+  grid-template-columns: 65px 1fr;
+  gap: 24px;
 
-  grid-template-columns: 60px 1fr;
+  min-height: 190px;
+  padding: 38px 35px;
 
-  gap: 20px;
+  background: var(--color-white);
 
-  padding: 35px;
+  border-right: 1px solid rgba(15, 45, 82, 0.14);
+  border-bottom: 1px solid rgba(15, 45, 82, 0.14);
 
-  border-right: 1px solid rgba(15, 45, 82, 0.12);
-
-  border-bottom: 1px solid rgba(15, 45, 82, 0.12);
-
-  transition: var(--transition-normal);
+  transition:
+    background 0.35s ease,
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
 }
 
-.about-value:hover {
-  background: var(--color-ivory);
-}
+/* =================================
+   VALUE NUMBER
+================================= */
 
-.about-value-number {
-  color: var(--color-gold);
+.about-values-list .about-value-number {
+  display: flex;
+  align-items: flex-start;
 
-  font-size: 0.75rem;
+  padding-top: 4px;
 
+  color: var(--color-copper);
+
+  font-size: 0.78rem;
   font-weight: 700;
-
-  letter-spacing: 1px;
+  letter-spacing: 1.5px;
 }
 
-.about-value h3 {
-  margin: 0;
+/* =================================
+   VALUE TITLE
+================================= */
+
+.about-values-list .about-value h3 {
+  margin: 0 0 10px;
 
   color: var(--color-navy);
 
   font-family: var(--font-heading);
+  font-size: 1.45rem;
+  line-height: 1.2;
 
-  font-size: 1.35rem;
+  transition: color 0.3s ease;
 }
 
-.about-value p {
-  margin: 10px 0 0;
+/* =================================
+   VALUE DESCRIPTION
+================================= */
+
+.about-values-list .about-value p {
+  max-width: 430px;
+
+  margin: 0;
 
   color: var(--color-text-muted);
 
-  font-size: 0.84rem;
-
-  line-height: 1.7;
+  font-size: 0.92rem;
+  line-height: 1.75;
 }
 
 /* =================================
-   INTRO VALUES
+   VALUE HOVER
 ================================= */
 
+.about-values-list .about-value:hover {
+  background: var(--color-ivory);
+
+  transform: translateX(6px);
+
+  box-shadow: 0 14px 35px rgba(15, 45, 82, 0.06);
+}
+
+.about-values-list .about-value:hover h3 {
+  color: var(--color-copper);
+}
+
 /* =================================
-   INTRO VALUES
+   COPPER SIDE ACCENT
+================================= */
+
+.about-values-list .about-value::before {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 3px;
+  height: 0;
+
+  background: var(--color-copper);
+
+  transition: height 0.35s ease;
+}
+
+.about-values-list .about-value:hover::before {
+  height: 100%;
+}
+
+/* =================================
+   INTRO VALUES / WHO WE ARE
 ================================= */
 
 .about-page-intro .about-values {
   display: grid;
-  grid-template-columns: 1fr;
-
+  grid-template-columns: repeat(3, 1fr);
   margin-top: 0;
-
   border-top: 1px solid rgba(15, 45, 82, 0.12);
 }
 
 .about-page-intro .about-value {
+  position: relative;
   display: grid;
   grid-template-columns: 60px 1fr;
   gap: 20px;
@@ -411,9 +468,34 @@
 
   border-right: 1px solid rgba(15, 45, 82, 0.12);
   border-bottom: 1px solid rgba(15, 45, 82, 0.12);
+
+  background: var(--color-white);
+
+  transition:
+    background 0.35s ease,
+    transform 0.35s ease;
 }
 
+.about-page-intro .about-value:hover {
+  background: var(--color-ivory);
+  transform: translateX(6px);
+  box-shadow: 0 14px 35px rgba(15, 45, 82, 0.06);
+}
 
+.about-page-intro .about-value::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 0;
+  background: var(--color-copper);
+  transition: height 0.35s ease;
+}
+
+.about-page-intro .about-value:hover::before {
+  height: 100%;
+}
 
 .about-page-intro .about-value h3 {
   margin: 0;
@@ -422,10 +504,11 @@
 
   font-family: var(--font-heading);
   font-size: 1.3rem;
+  line-height: 1.2;
 }
 
 .about-page-intro .about-value p {
-  margin: 8px 0 0;
+  margin: 10px 0 0;
 
   color: var(--color-text-muted);
 

@@ -72,7 +72,7 @@ function About() {
 
               {/* Left Content */}
 
-              <div className="about-content">
+              <div className="about-content " >
 
                 <span className="section-eyebrow">
                   WHO WE ARE
@@ -113,7 +113,7 @@ function About() {
 
             <div className="about-values">
 
-              <div className="about-value">
+              <div className="about-value ">
 
                 <span>01</span>
 
@@ -147,7 +147,7 @@ function About() {
               </div>
 
 
-              <div className="about-value">
+              <div className="about-value ">
 
                 <span>03</span>
 

@@ -1,4 +1,7 @@
 import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
+import ScrollReveal from "../components/ScrollReveal";
+
 import Hero from "../sections/Hero";
 import TrustBar from "../sections/TrustBar";
 import AboutPreview from "../sections/AboutPreview";
@@ -6,7 +9,6 @@ import ProductsPreview from "../sections/ProductsPreview";
 import WhyChooseUs from "../sections/WhyChooseUs";
 import GlobalReach from "../sections/GlobalReach";
 import InquiryCTA from "../sections/InquiryCTA";
-import Footer from "../components/Footer";
 
 function Home() {
   return (
@@ -14,20 +16,42 @@ function Home() {
       <Navbar />
 
       <main>
+
+        {/* HERO */}
         <Hero />
 
-        <TrustBar />
+        {/* TRUST BAR */}
+        <ScrollReveal>
+          <TrustBar />
+        </ScrollReveal>
 
-        <AboutPreview />
+        {/* ABOUT */}
+        <ScrollReveal>
+          <AboutPreview />
+        </ScrollReveal>
 
-        <ProductsPreview />
+        {/* PRODUCTS */}
+        <ScrollReveal>
+          <ProductsPreview />
+        </ScrollReveal>
 
-        <WhyChooseUs />
+        {/* WHY CHOOSE US */}
+        <ScrollReveal>
+          <WhyChooseUs />
+        </ScrollReveal>
 
-        <GlobalReach />
+        {/* GLOBAL REACH */}
+        <ScrollReveal>
+          <GlobalReach />
+        </ScrollReveal>
 
-        <InquiryCTA />
+        {/* INQUIRY */}
+        <ScrollReveal>
+          <InquiryCTA />
+        </ScrollReveal>
+
         <Footer />
+
       </main>
     </>
   );

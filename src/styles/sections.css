@@ -823,6 +823,35 @@
 
   font-size: 0.75rem;
 }
+
+
+
+/* =================================
+   ABOUT IMAGE INTERACTION
+================================= */
+
+.about-image-frame {
+  transition:
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.6s ease;
+}
+
+.about-image-frame img {
+  transition:
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-image-frame:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.28);
+}
+
+.about-image-frame:hover img {
+  transform: scale(1.035);
+}
+
+
+
 /* =================================
    ABOUT RESPONSIVE
 ================================= */
@@ -1618,6 +1647,222 @@
 
   .inquiry-cta-button {
     margin-top: 8px;
+  }
+
+}
+
+/* =================================
+   HERO ANIMATIONS
+================================= */
+
+/* Animated background glow */
+
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+
+  width: 420px;
+  height: 420px;
+
+  border-radius: 50%;
+
+  background: rgba(212, 175, 55, 0.08);
+
+  filter: blur(80px);
+
+  pointer-events: none;
+
+  z-index: 1;
+
+  animation: heroGlowMove 10s ease-in-out infinite alternate;
+}
+
+.hero::before {
+  top: -180px;
+  right: -120px;
+}
+
+.hero::after {
+  bottom: -220px;
+  left: 20%;
+
+  animation-delay: 2s;
+}
+
+
+/* Content entrance */
+
+.hero-animate {
+  opacity: 0;
+
+  transform: translateY(30px);
+
+  animation: heroFadeUp 0.9s ease-out forwards;
+}
+
+.hero-delay-1 {
+  animation-delay: 0.15s;
+}
+
+.hero-delay-2 {
+  animation-delay: 0.3s;
+}
+
+.hero-delay-3 {
+  animation-delay: 0.45s;
+}
+
+.hero-delay-4 {
+  animation-delay: 0.6s;
+}
+
+
+/* Title second line */
+
+.hero-title span {
+  animation: heroTitleReveal 1s ease-out 0.45s both;
+}
+
+
+/* Button hover */
+
+.hero-btn svg {
+  transition: transform 0.3s ease;
+}
+
+.hero-btn:hover svg {
+  transform: translateX(4px);
+}
+
+
+/* Bottom highlights */
+
+.hero-highlight-animate {
+  opacity: 0;
+
+  transform: translateY(20px);
+
+  animation: heroHighlightReveal 0.7s ease-out forwards;
+}
+
+.hero-highlight-animate:nth-child(1) {
+  animation-delay: 0.75s;
+}
+
+.hero-highlight-animate:nth-child(2) {
+  animation-delay: 0.9s;
+}
+
+.hero-highlight-animate:nth-child(3) {
+  animation-delay: 1.05s;
+}
+
+
+/* Highlight hover */
+
+.hero-highlight {
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.hero-highlight:hover {
+  transform: translateY(-4px);
+}
+
+.hero-highlight-number {
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.hero-highlight:hover .hero-highlight-number {
+  background: var(--color-gold);
+
+  color: var(--color-navy);
+
+  transform: scale(1.08);
+}
+
+
+/* =================================
+   HERO KEYFRAMES
+================================= */
+
+@keyframes heroFadeUp {
+
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+
+@keyframes heroTitleReveal {
+
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+
+@keyframes heroHighlightReveal {
+
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+
+@keyframes heroGlowMove {
+
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(-40px, 30px, 0) scale(1.12);
+  }
+
+}
+
+
+/* =================================
+   REDUCED MOTION
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hero::before,
+  .hero::after,
+  .hero-animate,
+  .hero-title span,
+  .hero-highlight-animate {
+    animation: none;
+    opacity: 1;
+    transform: none;
   }
 
 }

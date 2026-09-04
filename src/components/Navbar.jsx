@@ -9,11 +9,18 @@ function Navbar() {
 
   const currentPath = window.location.pathname;
 
+  /*
+   * Determine active navigation item
+   */
   const isActive = (path) => {
+    // Homepage:
+    // activeSection controls the navigation
     if (currentPath === "/") {
       return activeSection === path;
     }
 
+    // Other pages:
+    // active item is based on the current URL
     if (path === "/") {
       return currentPath === "/";
     }
@@ -22,56 +29,104 @@ function Navbar() {
   };
 
 
+  /*
+   * Homepage scroll spy
+   *
+   * Only these major sections control
+   * the navbar active state.
+   */
   useEffect(() => {
     if (currentPath !== "/") {
       return;
     }
 
     const sections = [
-      { id: "home", path: "/" },
-      { id: "about-preview", path: "/about" },
-      { id: "products-preview", path: "/products" },
-      { id: "global-reach", path: "/contact" },
-      { id: "why-choose", path: "/contact" },
-      { id: "inquiry", path: "/contact" },
+      {
+        id: "home",
+        path: "/",
+      },
+      {
+        id: "about-preview",
+        path: "/about",
+      },
+      {
+        id: "products-preview",
+        path: "/products",
+      },
 
+      {
+        id: "why-choose", 
+        path: "/contact"
+      },
+      
+
+      {
+        id: "global-reach",
+        path: "/contact",
+      },
+
+
+      
     ];
 
+
     const handleScroll = () => {
-      const scrollPosition = window.scrollY + 150;
+      const scrollPosition = window.scrollY + 180;
 
       let current = "/";
+
 
       sections.forEach((section) => {
         const element = document.getElementById(section.id);
 
-        if (element && scrollPosition >= element.offsetTop) {
+        if (!element) {
+          return;
+        }
+
+
+        const sectionTop =
+          element.getBoundingClientRect().top +
+          window.scrollY;
+
+
+        if (scrollPosition >= sectionTop) {
           current = section.path;
         }
       });
 
+
       setActiveSection(current);
     };
 
+
     window.addEventListener("scroll", handleScroll);
 
+    // Check active section immediately
     handleScroll();
+
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
   }, [currentPath]);
 
+
+  /*
+   * Close mobile menu
+   */
   const closeMenu = () => {
     setIsMenuOpen(false);
   };
+
 
   return (
     <header className="navbar">
 
       <div className="navbar-container">
 
-        {/* Logo */}
+        {/* ================================
+            LOGO
+        ================================= */}
 
         <a
           href="/"
@@ -84,18 +139,31 @@ function Navbar() {
           />
         </a>
 
+
+        {/* ================================
+            BRAND TEXT
+        ================================= */}
+
         <div className="navbar-brand-text">
-        <div className="navbar-brand-title">
-          GEELAK EXPORTS
+
+          <div className="navbar-brand-title">
+            GEELAK EXPORTS
+          </div>
+
+          <div className="navbar-brand-tagline">
+            QUALITY. TRUST. GLOBAL REACH.
+          </div>
+
         </div>
 
-        <div className="navbar-brand-tagline">
-          QUALITY. TRUST. GLOBAL REACH.
-        </div>
-      </div>
-        {/* Desktop Navigation */}
+
+        {/* ================================
+            DESKTOP NAVIGATION
+        ================================= */}
 
         <nav className="navbar-nav">
+
+          {/* HOME */}
 
           <a
             href="/"
@@ -107,6 +175,8 @@ function Navbar() {
           </a>
 
 
+          {/* ABOUT */}
+
           <a
             href="/about"
             className={`navbar-link ${
@@ -116,6 +186,8 @@ function Navbar() {
             About
           </a>
 
+
+          {/* PRODUCTS */}
 
           <a
             href="/products"
@@ -127,6 +199,8 @@ function Navbar() {
           </a>
 
 
+          {/* CONTACT */}
+
           <a
             href="/contact"
             className={`navbar-link ${
@@ -137,7 +211,7 @@ function Navbar() {
           </a>
 
 
-          {/* Inquiry Button */}
+          {/* INQUIRY CTA */}
 
           <a
             href="/contact"
@@ -150,7 +224,9 @@ function Navbar() {
         </nav>
 
 
-        {/* Mobile Menu Button */}
+        {/* ================================
+            MOBILE MENU BUTTON
+        ================================= */}
 
         <button
           type="button"
@@ -173,7 +249,9 @@ function Navbar() {
       </div>
 
 
-      {/* Mobile Navigation */}
+      {/* ================================
+          MOBILE NAVIGATION
+      ================================= */}
 
       <div
         className={`mobile-menu ${
@@ -184,6 +262,8 @@ function Navbar() {
       >
 
         <nav className="mobile-nav">
+
+          {/* HOME */}
 
           <a
             href="/"
@@ -196,6 +276,8 @@ function Navbar() {
           </a>
 
 
+          {/* ABOUT */}
+
           <a
             href="/about"
             className={`mobile-nav-link ${
@@ -206,6 +288,8 @@ function Navbar() {
             About
           </a>
 
+
+          {/* PRODUCTS */}
 
           <a
             href="/products"
@@ -218,6 +302,8 @@ function Navbar() {
           </a>
 
 
+          {/* CONTACT */}
+
           <a
             href="/contact"
             className={`mobile-nav-link ${
@@ -229,14 +315,14 @@ function Navbar() {
           </a>
 
 
-          {/* Mobile Inquiry Button */}
+          {/* MOBILE INQUIRY CTA */}
 
           <a
             href="/contact"
             className="mobile-nav-cta"
             onClick={closeMenu}
           >
-            Inquire Now
+            <span>Inquire Now</span>
             <ArrowRight size={17} />
           </a>
 
