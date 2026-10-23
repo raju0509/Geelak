@@ -1,29 +1,25 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, Coffee, Globe2, Leaf } from "lucide-react";
 
 const products = [
   {
     number: "01",
-    name: "Coffee",
-    category: "Premium Indian Coffee",
+    name: "Arabica Coffee",
+    subtitle: "A distinctive coffee variety",
     description:
-      "We source and export quality Arabica and Robusta from trusted Indian origins, delivering consistent quality and reliable supply to global markets.",
+      "Explore GEELAK's Arabica coffee offering. Contact our team to discuss available specifications, sourcing requirements, and export inquiries.",
     image: "/images/products/coffee.jpg",
+    alt: "Coffee beans representing GEELAK's Arabica coffee offering",
+    label: "ARABICA",
   },
   {
     number: "02",
-    name: "Agriculture Products",
-    category: "Agricultural Produce",
+    name: "Robusta Coffee",
+    subtitle: "A recognised coffee variety",
     description:
-      "Selected agricultural products sourced from India and prepared for international markets.",
-    image: "/images/products/agriculture.jpg",
-  },
-  {
-    number: "03",
-    name: " Vegan Leather",
-    category: "Sustainable Leather",
-    description:
-      "Premium vegan leather from India, crafted for modern brands that value quality, performance, and sustainability.",
-    image: "/images/products/leather.jpg",
+      "Discover GEELAK's Robusta coffee offering. Connect with our team to discuss your requirements, product availability, and export inquiries.",
+    image: "/images/products/coffee.jpg",
+    alt: "Coffee beans representing GEELAK's Robusta coffee offering",
+    label: "ROBUSTA",
   },
 ];
 
@@ -31,91 +27,101 @@ function ProductsPreview() {
   return (
     <section className="products-preview section" id="products-preview">
       <div className="container">
-
-        {/* Section Header */}
         <div className="products-header">
-
           <div>
-            <span className="section-eyebrow">
-              OUR PRODUCTS
-            </span>
+            <span className="section-eyebrow">OUR COFFEE COLLECTION</span>
 
             <h2 className="section-heading">
-              Products That
-              <span>Cross Borders.</span>
+              Discover Our Coffee.
+              <span>Indian Origins. Global Reach.</span>
             </h2>
           </div>
 
           <p className="products-intro">
-            We bring <strong>carefully selected Indian products</strong>{" "}
-            to customers across global markets, with a focus on{" "}
-            <strong>quality, reliability,</strong> and{" "}
-            <strong>long-term partnerships.</strong>
+            GEELAK connects Indian coffee sourcing with international
+            opportunities through dependable communication, thoughtful
+            sourcing, and professional export support.
           </p>
-
         </div>
 
-        {/* Product Cards */}
-        <div className="products-grid">
-
+        <div className="geelak-coffee-grid">
           {products.map((product) => (
-            <article
-              className="product-card"
-              key={product.number}
-            >
+            <article className="geelak-coffee-card" key={product.number}>
+              <a
+                href="/products"
+                className="geelak-coffee-card-image"
+                aria-label={`Explore ${product.name}`}
+              >
+                <img src={product.image} alt={product.alt} loading="lazy" />
 
-              {/* Product Image */}
-              <div className="product-image">
-
-                <img
-                  src={product.image}
-                  alt={product.name}
-                />
-
-                <span className="product-number">
+                <span className="geelak-coffee-card-number">
                   {product.number}
                 </span>
 
-                <a
-                  href="/products"
-                  className="product-arrow"
-                  aria-label={`View ${product.name}`}
-                >
-                  <ArrowUpRight size={21} />
-                </a>
-
-              </div>
-
-              {/* Product Content */}
-              <div className="product-card-content">
-
-                <span className="product-category">
-                  {product.category}
+                <span className="geelak-coffee-card-label">
+                  {product.label}
                 </span>
 
-                <h3>
-                  {product.name}
-                </h3>
+                <span className="geelak-coffee-card-arrow">
+                  <ArrowRight size={21} />
+                </span>
+              </a>
 
-                <p>
-                  {product.description}
-                </p>
+              <div className="geelak-coffee-card-content">
+                <span className="geelak-coffee-card-eyebrow">
+                  INDIAN COFFEE
+                </span>
 
-                <a
-                  href="/products"
-                  className="product-link"
-                >
-                  Explore Product
-                  <ArrowUpRight size={16} />
+                <h3>{product.name}</h3>
+
+                <h4>{product.subtitle}</h4>
+
+                <p>{product.description}</p>
+
+                <a href="/contact" className="geelak-coffee-card-link">
+                  Inquire About {product.name}
+                  <ArrowRight size={17} />
                 </a>
-
               </div>
-
             </article>
           ))}
-
         </div>
 
+        <div className="geelak-coffee-footer">
+          <div className="geelak-coffee-footer-message">
+            <span className="section-eyebrow">
+              YOUR COFFEE SOURCING PARTNER
+            </span>
+
+            <h3>Let's build a global connection.</h3>
+
+            <p>
+              Tell us about your coffee requirements and connect with our team.
+            </p>
+          </div>
+
+          <a href="/contact" className="geelak-coffee-footer-button">
+            Send an Inquiry
+            <ArrowRight size={18} />
+          </a>
+        </div>
+
+        <div className="geelak-coffee-trust">
+          <div>
+            <Leaf size={20} />
+            <span>Thoughtful Sourcing</span>
+          </div>
+
+          <div>
+            <Coffee size={20} />
+            <span>Indian Coffee Varieties</span>
+          </div>
+
+          <div>
+            <Globe2 size={20} />
+            <span>Global Partnerships</span>
+          </div>
+        </div>
       </div>
     </section>
   );

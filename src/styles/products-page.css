@@ -1,272 +1,292 @@
-/* =================================
-   PRODUCTS PAGE
-================================= */
+/* =========================================
+   GEELAK COFFEE PRODUCTS PAGE
+========================================= */
 
-.products-page-hero {
-  padding: 115px 0 90px;
-
-  background:
-    linear-gradient(
-      135deg,
-      var(--color-navy) 0%,
-      #173d68 100%
-    );
-
-  color: var(--color-white);
+.coffee-products-page {
+  overflow: hidden;
+  background: var(--color-white);
 }
 
-.products-page-hero .section-eyebrow {
-  color: var(--color-gold);
+/* =========================================
+   HERO
+========================================= */
+
+.products-page-hero {
+  position: relative;
+  padding: 85px 0;
+  color: var(--color-white);
+  background:
+    radial-gradient(
+      circle at 80% 20%,
+      rgba(184, 137, 82, 0.18),
+      transparent 35%
+    ),
+    linear-gradient(135deg, var(--color-navy), #102d4b);
+}
+
+.products-hero-layout {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  align-items: center;
+  gap: 70px;
+}
+
+.products-hero-copy {
+  padding: 25px 0;
+  animation: coffeeFadeUp 0.8s ease both;
+}
+
+.products-page-hero .section-eyebrow,
+.coffee-products-page .section-eyebrow {
+  color: var(--color-copper);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2px;
 }
 
 .products-page-hero h1 {
-  max-width: 800px;
-
-  margin: 20px 0 25px;
-
+  max-width: 720px;
+  margin: 25px 0;
+  color: var(--color-white);
   font-family: var(--font-heading);
-
-  font-size: clamp(3.5rem, 6vw, 6rem);
-
-  line-height: 0.95;
-
+  font-size: clamp(3rem, 5.2vw, 5.4rem);
   font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -1.8px;
 }
 
 .products-page-hero h1 span {
   display: block;
-
+  margin-top: 10px;
   color: var(--color-gold);
 }
 
 .products-page-hero p {
-  max-width: 650px;
-
+  max-width: 510px;
   margin: 0;
-
-  color: rgba(255, 255, 255, 0.75);
-
-  font-size: 1.05rem;
-
-  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 1rem;
+  line-height: 1.9;
 }
 
-
-/* =================================
-   PRODUCTS SECTION
-================================= */
-
-.products-page-section {
-  background: var(--color-white);
-}
-
-.products-page-grid {
-  display: grid;
-
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-
-  gap: 28px;
-}
-
-
-/* =================================
-   PRODUCT CARD
-================================= */
-
-.products-page-card {
-  overflow: hidden;
-
-  background: var(--color-ivory);
-
-  border: 1px solid rgba(15, 45, 82, 0.1);
-
-  border-radius: var(--radius-md);
-
+.products-hero-link,
+.coffee-export-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 30px;
+  padding: 15px 22px;
+  border: 1px solid var(--color-gold);
+  color: var(--color-white);
+  font-size: 0.83rem;
+  font-weight: 700;
   transition:
-    transform 0.35s ease,
-    box-shadow 0.35s ease;
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
 }
 
-.products-page-card:hover {
-  transform: translateY(-8px);
-
-  box-shadow: var(--shadow-lg);
+.products-hero-link:hover,
+.coffee-export-link:hover {
+  transform: translateY(-3px);
+  background: var(--color-gold);
+  color: var(--color-navy);
 }
 
+/* Hero image */
 
-/* =================================
-   PRODUCT IMAGE
-================================= */
-
-.products-page-image {
+.products-hero-visual {
   position: relative;
-
-  height: 350px;
-
+  min-width: 0;
+  height: 510px;
   overflow: hidden;
-
-  background: var(--color-navy);
+  border-radius: 180px 180px 12px 12px;
+  background: #213a35;
+  animation: coffeeFadeUp 1s ease 0.15s both;
 }
 
-.products-page-image img {
-  width: 100%;
-  height: 100%;
-
-  display: block;
-
-  object-fit: cover;
-
-  transition: transform 0.6s ease;
-}
-
-.products-page-card:hover
-.products-page-image img {
-  transform: scale(1.06);
-}
-
-
-/* Image overlay */
-
-.products-page-image::after {
-  content: "";
-
+.products-hero-visual::after {
   position: absolute;
-
   inset: 0;
-
-  background:
-    linear-gradient(
-      180deg,
-      rgba(15, 45, 82, 0.05) 40%,
-      rgba(15, 45, 82, 0.6) 100%
-    );
-
+  content: "";
+  background: linear-gradient(
+    180deg,
+    transparent 55%,
+    rgba(10, 25, 24, 0.8) 100%
+  );
   pointer-events: none;
 }
 
+.products-hero-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
 
-/* =================================
-   PRODUCT NUMBER
-================================= */
+.products-hero-visual:hover img {
+  transform: scale(1.045);
+}
 
-.products-page-number {
+.products-hero-image-caption {
   position: absolute;
-
-  top: 20px;
-  left: 20px;
-
-  z-index: 2;
-
+  z-index: 1;
+  right: 24px;
+  bottom: 25px;
+  left: 24px;
   display: flex;
-
-  align-items: center;
-  justify-content: center;
-
-  width: 42px;
-  height: 42px;
-
-  border: 1px solid var(--color-gold);
-
-  border-radius: 50%;
-
-  background: rgba(15, 45, 82, 0.85);
-
-  color: var(--color-gold);
-
-  font-size: 0.75rem;
-
-  font-weight: 700;
+  flex-direction: column;
+  gap: 7px;
+  color: var(--color-white);
 }
 
-
-/* =================================
-   PRODUCT CONTENT
-================================= */
-
-.products-page-content {
-  padding: 30px 28px 32px;
-}
-
-.products-page-content .product-category {
-  color: var(--color-copper);
-
-  font-size: 0.7rem;
-
-  font-weight: 700;
-
-  letter-spacing: 1.5px;
-
-  text-transform: uppercase;
-}
-
-.products-page-content h2 {
-  margin: 10px 0 12px;
-
-  color: var(--color-navy);
-
+.products-hero-image-caption span:first-child {
   font-family: var(--font-heading);
-
-  font-size: 1.8rem;
-
-  line-height: 1.15;
+  font-size: 1.35rem;
 }
 
-.products-page-content p {
-  min-height: 75px;
-
-  margin: 0;
-
-  color: var(--color-text-muted);
-
-  font-size: 0.88rem;
-
-  line-height: 1.75;
+.products-hero-image-caption span:last-child {
+  font-size: 0.63rem;
+  letter-spacing: 1.6px;
 }
 
+/* =========================================
+   COFFEE INTRODUCTION
+========================================= */
 
-/* =================================
-   PRODUCT INQUIRY LINK
-================================= */
+.coffee-introduction {
+  padding-top: 100px;
+  padding-bottom: 100px;
+  background: var(--color-white);
+}
 
-.products-page-content a {
-  display: inline-flex;
-
+.coffee-introduction-layout {
+  display: grid;
+  grid-template-columns: 1fr 0.85fr;
   align-items: center;
-
-  gap: 8px;
-
-  margin-top: 22px;
-
-  color: var(--color-navy);
-
-  font-size: 0.82rem;
-
-  font-weight: 700;
-
-  transition: var(--transition-normal);
+  gap: 90px;
 }
 
-.products-page-content a:hover {
-  gap: 12px;
+.coffee-introduction h2,
+.coffee-section-heading h2 {
+  margin: 20px 0 0;
+  color: var(--color-navy);
+  font-family: var(--font-heading);
+  font-size: clamp(2.3rem, 4vw, 3.7rem);
+  font-weight: 500;
+  line-height: 1.12;
+}
 
+.coffee-introduction h2 span,
+.coffee-section-heading h2 span {
+  display: block;
   color: var(--color-copper);
 }
 
+.coffee-introduction-layout > p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.96rem;
+  line-height: 2;
+}
 
-/* =================================
-   GLOBAL MESSAGE
-================================= */
+/* =========================================
+   COFFEE HIGHLIGHTS
+========================================= */
+
+.coffee-highlights-section {
+  padding-top: 95px;
+  padding-bottom: 105px;
+  background: var(--color-ivory);
+}
+
+.coffee-section-heading {
+  max-width: 680px;
+  margin: 0 auto 50px;
+  text-align: center;
+}
+
+.coffee-section-heading > p {
+  margin: 20px auto 0;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.coffee-highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.coffee-highlight-card {
+  position: relative;
+  min-width: 0;
+  padding: 32px 28px 35px;
+  border: 1px solid rgba(15, 45, 82, 0.1);
+  background: var(--color-white);
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.coffee-highlight-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--color-copper);
+  box-shadow: 0 18px 40px rgba(15, 45, 82, 0.09);
+}
+
+.coffee-highlight-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 35px;
+  color: var(--color-copper);
+}
+
+.coffee-highlight-top > span {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.coffee-highlight-card h3 {
+  margin: 0 0 14px;
+  color: var(--color-navy);
+  font-family: var(--font-heading);
+  font-size: 1.55rem;
+  font-weight: 500;
+}
+
+.coffee-highlight-card p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.88rem;
+  line-height: 1.85;
+}
+
+/* =========================================
+   EXPORT MESSAGE
+========================================= */
 
 .products-message {
-  background: var(--color-navy);
-
+  padding: 90px 0;
+  background:
+    radial-gradient(
+      circle at 90% 10%,
+      rgba(184, 137, 82, 0.14),
+      transparent 35%
+    ),
+    var(--color-navy);
   color: var(--color-white);
 }
 
 .products-message-inner {
   max-width: 850px;
-
-  padding: 30px 0;
+  padding: 10px 0;
 }
 
 .products-message .section-eyebrow {
@@ -274,81 +294,325 @@
 }
 
 .products-message h2 {
-  margin: 18px 0 20px;
-
+  margin: 22px 0;
+  color: var(--color-white);
   font-family: var(--font-heading);
-
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
-
-  line-height: 1;
-
+  font-size: clamp(2.4rem, 4.5vw, 4.5rem);
   font-weight: 500;
+  line-height: 1.08;
 }
 
 .products-message h2 span {
   display: block;
-
   color: var(--color-gold);
 }
 
 .products-message p {
-  max-width: 650px;
-
+  max-width: 620px;
   margin: 0;
-
-  color: rgba(255, 255, 255, 0.7);
-
+  color: rgba(255, 255, 255, 0.76);
   font-size: 0.95rem;
-
-  line-height: 1.8;
+  line-height: 1.9;
 }
 
+/* =========================================
+   ANIMATIONS
+========================================= */
 
-/* =================================
+@keyframes coffeeFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
    TABLET
-================================= */
+========================================= */
 
 @media (max-width: 1000px) {
-
-  .products-page-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .products-hero-layout {
+    grid-template-columns: 1fr 0.85fr;
+    gap: 35px;
   }
 
-  .products-page-image {
-    height: 320px;
+  .products-hero-visual {
+    height: 420px;
   }
 
+  .coffee-introduction-layout {
+    gap: 45px;
+  }
+
+  .coffee-highlights-grid {
+    gap: 16px;
+  }
+
+  .coffee-highlight-card {
+    padding: 26px 22px 30px;
+  }
 }
 
-
-/* =================================
+/* =========================================
    MOBILE
-================================= */
+========================================= */
 
-@media (max-width: 650px) {
-
+@media (max-width: 700px) {
   .products-page-hero {
-    padding: 80px 0 65px;
+    padding: 65px 0 55px;
+  }
+
+  .products-hero-layout,
+  .coffee-introduction-layout {
+    grid-template-columns: 1fr;
+    gap: 35px;
   }
 
   .products-page-hero h1 {
-    font-size: 3.2rem;
+    font-size: clamp(2.8rem, 11vw, 4rem);
+    letter-spacing: -1px;
   }
 
-  .products-page-grid {
+  .products-page-hero p {
+    font-size: 0.94rem;
+  }
+
+  .products-hero-visual {
+    height: 380px;
+    border-radius: 140px 140px 10px 10px;
+  }
+
+  .coffee-introduction,
+  .coffee-highlights-section {
+    padding-top: 65px;
+    padding-bottom: 70px;
+  }
+
+  .coffee-introduction-layout {
+    gap: 25px;
+  }
+
+  .coffee-introduction h2,
+  .coffee-section-heading h2 {
+    font-size: 2.6rem;
+  }
+
+  .coffee-highlights-grid {
     grid-template-columns: 1fr;
+    gap: 16px;
   }
 
-  .products-page-image {
-    height: 300px;
+  .coffee-highlight-card {
+    padding: 26px;
   }
 
-  .products-page-content {
-    padding: 25px 22px 28px;
+  .coffee-highlight-top {
+    margin-bottom: 25px;
+  }
+
+  .products-message {
+    padding: 65px 0;
   }
 
   .products-message h2 {
     font-size: 2.7rem;
   }
+}
 
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .products-hero-copy,
+  .products-hero-visual {
+    animation: none;
+  }
+
+  .products-hero-visual img,
+  .coffee-highlight-card,
+  .products-hero-link,
+  .coffee-export-link {
+    transition: none;
+  }
+}
+
+
+/* =========================================
+   COFFEE VARIETIES — PRODUCTS PAGE
+========================================= */
+
+.coffee-varieties-section {
+  padding-top: 90px;
+  padding-bottom: 100px;
+  background: var(--color-ivory);
+}
+
+.coffee-varieties-heading {
+  max-width: 760px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.coffee-varieties-heading h2 {
+  margin: 18px 0;
+  color: var(--color-navy);
+  font-family: var(--font-heading);
+  font-size: clamp(2.3rem, 4vw, 3.8rem);
+  font-weight: 500;
+  line-height: 1.12;
+}
+
+.coffee-varieties-heading h2 span {
+  display: block;
+  margin-top: 5px;
+  color: var(--color-copper);
+}
+
+.coffee-varieties-heading > p {
+  max-width: 620px;
+  margin: 18px auto 0;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.85;
+}
+
+.coffee-varieties-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.coffee-variety-card {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--color-white);
+  border: 1px solid rgba(15, 45, 82, 0.1);
+  box-shadow: 0 14px 38px rgba(15, 45, 82, 0.06);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.coffee-variety-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 45px rgba(15, 45, 82, 0.12);
+}
+
+.coffee-variety-image {
+  position: relative;
+  height: 300px;
+  overflow: hidden;
+  background: var(--color-navy);
+}
+
+.coffee-variety-image::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(
+    180deg,
+    transparent 45%,
+    rgba(15, 30, 34, 0.68) 100%
+  );
+  pointer-events: none;
+}
+
+.coffee-variety-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s ease;
+}
+
+.coffee-variety-card:hover .coffee-variety-image img {
+  transform: scale(1.05);
+}
+
+.coffee-variety-image > span {
+  position: absolute;
+  z-index: 1;
+  bottom: 22px;
+  left: 24px;
+  color: var(--color-white);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.coffee-variety-content {
+  padding: 30px;
+}
+
+.coffee-variety-content h3 {
+  margin: 12px 0;
+  color: var(--color-navy);
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.coffee-variety-content > p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.85;
+}
+
+.coffee-variety-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--color-copper);
+  color: var(--color-navy);
+  font-size: 0.83rem;
+  font-weight: 700;
+  transition:
+    gap 0.25s ease,
+    color 0.25s ease;
+}
+
+.coffee-variety-link:hover {
+  gap: 15px;
+  color: var(--color-copper);
+}
+
+@media (max-width: 700px) {
+  .coffee-varieties-section {
+    padding-top: 65px;
+    padding-bottom: 70px;
+  }
+
+  .coffee-varieties-heading {
+    margin-bottom: 32px;
+    text-align: left;
+  }
+
+  .coffee-varieties-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .coffee-variety-image {
+    height: 270px;
+  }
+
+  .coffee-variety-content {
+    padding: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coffee-variety-card,
+  .coffee-variety-image img,
+  .coffee-variety-link {
+    transition: none;
+  }
 }
